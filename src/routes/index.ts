@@ -22,11 +22,11 @@ import {
   eliminarMarcado,
   confirmarAbandono,
   rechazarAbandono,
-  obtenerAbandonosPendientes, 
-   obtenerMarcadoActivo, 
+  obtenerAbandonosPendientes,
+  obtenerMarcadoActivo,
 } from "../controllers/marcadoController";
 import controlPermanenciaRoutes
-from "./controlPermanenciaRoutes";
+  from "./controlPermanenciaRoutes";
 import {
   getDocentes,
   getDocente,

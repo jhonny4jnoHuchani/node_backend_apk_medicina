@@ -1,4 +1,5 @@
 // app.ts
+process.env.TZ = 'America/La_Paz';
 import "reflect-metadata";
 import "express-async-errors";
 import express from "express";

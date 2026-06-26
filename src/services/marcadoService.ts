@@ -23,6 +23,11 @@ import { AppDataSource } from "../config/database";
 
 import { Ubicacion, UbicacionTipo } from "../models/Ubicacion";
 import { LocationValidationService } from "./locationValidationService";
+
+function ahoraBolivia(): Date {
+    return new Date(); // el servidor ya está en America/La_Paz
+}
+
 export class MarcadoService {
   private repository = new MarcadoRepository();
 
@@ -95,7 +100,12 @@ if (marcadoActivo) {
   );
 }
 
-    const ahora = new Date();
+    const ahora = ahoraBolivia();
+    // Ajustar a UTC-4 (Bolivia)
+    console.log("Hora Bolivia:", ahora.toISOString());
+    console.log("Día semana (0=lun):", ahora.getDay() === 0 ? 6 : ahora.getDay() - 1);
+    
+
 
     let estado = MarcadoEstado.VALIDANDO;
 
@@ -185,12 +195,15 @@ if (marcadoActivo) {
 
         const [horaFin, minutoFin] = horario.horaFin.split(":").map(Number);
 
-        const inicioPermitido = new Date();
+        const inicioPermitido = new Date(ahora);
         inicioPermitido.setHours(horaInicio, minutoInicio - 10, 0, 0);
 
-        const finPermitido = new Date();
+        const finPermitido = new Date(ahora);
         finPermitido.setHours(horaFin, minutoFin + 10, 59, 999);
-
+        console.log("ahora getHours:", ahora.getHours(), "getMinutes:", ahora.getMinutes());
+        console.log("inicioPermitido:", inicioPermitido.toISOString());
+        console.log("finPermitido:", finPermitido.toISOString());
+        console.log("ahora:", ahora.toISOString());
         if (
           ahora.getTime() < inicioPermitido.getTime() ||
           ahora.getTime() > finPermitido.getTime()
@@ -202,8 +215,7 @@ if (marcadoActivo) {
           );
         }
 
-        const inicioProgramado = new Date();
-
+        const inicioProgramado = new Date(ahora);
         inicioProgramado.setHours(horaInicio, minutoInicio, 0, 0);
 
         const diferencia = Math.floor(
@@ -315,7 +327,7 @@ if (marcadoActivo) {
   async finalizar(id: string): Promise<Marcado> {
     const actual = await this.obtenerPorId(id);
 
-    const ahora = new Date();
+    const ahora = ahoraBolivia();
 
     let minutosTrabajados = 0;
 
